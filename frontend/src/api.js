@@ -36,6 +36,12 @@ export const logoutUser = () =>
 
 export const connectDrive = () => request('/drive/connect')
 
+export const createShareLink = ({ folderId, days, customerName }) =>
+  request('/drive/shareFolder', {
+    method: 'POST',
+    body: JSON.stringify({ folderId, days, customerName }),
+  })
+
 export const createDriveFolder = (folderName) =>
   request('/drive/createfolder', {
     method: 'POST',
@@ -55,12 +61,6 @@ export const listDriveImages = (folderId) =>
 
 export const driveImageUrl = (fileId) => `${API_BASE}/drive/image/${fileId}`
 
-export const createShareLink = ({ folderId, days, customerName }) =>
-  request('/drive/shareFolder', {
-    method: 'POST',
-    body: JSON.stringify({ folderId, days, customerName }),
-  })
-
 export const fetchPublicPhotos = (shareToken, pageToken) =>
   request(
     `/share/${shareToken}/photos${
@@ -74,16 +74,16 @@ export const publicPhotoUrl = (fileId, shareToken) =>
 export const getSelectionFolder = (shareToken) =>
   request(`/share/${shareToken}/selection-folder`)
 
-export const selectImage = (shareToken, fileId) =>
+export const selectImage = (shareToken, { fileId, name }) =>
   request(`/share/${shareToken}/select`, {
     method: 'POST',
-    body: JSON.stringify({ fileId }),
+    body: JSON.stringify({ fileId, fileName: name }),
   })
 
-export const deselectImage = (shareToken, fileId) =>
+export const deselectImage = (shareToken, { name }) =>
   request(`/share/${shareToken}/deselect`, {
     method: 'POST',
-    body: JSON.stringify({ fileId }),
+    body: JSON.stringify({ fileName: name }),
   })
 
 export const listSelectionFolders = () =>
