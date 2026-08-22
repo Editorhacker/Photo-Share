@@ -1,4 +1,4 @@
-const API_BASE = '/api/v1'
+const API_BASE = 'https://photo-share-u8v4.onrender.com/api/v1'
 
 async function request(path, options = {}) {
   const res = await fetch(`${API_BASE}${path}`, {
