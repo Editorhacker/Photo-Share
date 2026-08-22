@@ -116,12 +116,14 @@ const loginUser = asyncHandler(async (req, res) => {
 
     await userDoc.ref.update({ refreshToken });
 
+    const isProduction = process.env.NODE_ENV === 'production';
     const options = {
         httpOnly: true,
-        secure: true,
-        sameSite: 'strict'
+        secure: isProduction,
+        sameSite: isProduction ? 'none' : 'lax',
     };
 
+    
     return res
         .status(200)
         .cookie("accessToken", accessToken, options)
@@ -148,11 +150,12 @@ const logoutUser = asyncHandler(async (req, res ) => {
         refreshToken: null
     });
 
-    const options ={
-        httpOnly:true,
-        secure: true,
-        sameSite:'strict'
-    }
+    const isProduction = process.env.NODE_ENV === 'production';
+    const options = {
+        httpOnly: true,
+        secure: isProduction,
+        sameSite: isProduction ? 'none' : 'lax',
+    };
 
     return res
     .status(200)
