@@ -18,10 +18,13 @@ app.use(cookieParser())
 import userRouter from './routes/user.route.js'
 import driveRouter from './routes/drive.route.js'
 import shareImageRouter from './routes/share.route.js'
+import healthRouter from './routes/health.route.js'
 
 app.use("/api/v1/users", userRouter)
 app.use("/api/v1/drive", driveRouter)
 app.use("/api/v1/share", shareImageRouter)
+app.use("/api/v1/health", healthRouter)
+app.get("/health", healthRouter)
 
 app.use((err, req,res, next) => {
     res.status(err.statusCode || 500)
