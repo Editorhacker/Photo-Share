@@ -134,7 +134,7 @@ function CreateFolder() {
         />
         <button
           type="submit"
-          className="neu-btn-accent rounded-xl px-6 py-2.5"
+          className="neu-btn-accent text-[16px] rounded-xl px-6 py-2.5"
           disabled={creating}
         >
           {creating ? 'Creating...' : 'Create folder'}
